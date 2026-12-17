@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getCardImage } from "../../api/scryfall";
 import { useGame } from "../../context/GameContext";
 import useCommanderSearch from "../../hooks/useCommanderSearch";
 import Modal from "../common/Modal";
@@ -6,7 +7,7 @@ import Modal from "../common/Modal";
 const CommanderSearchModal = ({ index, onClose }) => {
     const { updateCommander } = useGame();
     const [search, setSearch] = useState("");
-    const { results, isSearching } = useCommanderSearch(search);
+    const { results, isSearching, hasError } = useCommanderSearch(search);
 
     const selectCommander = (card) => {
         updateCommander(index, card);
@@ -18,6 +19,14 @@ const CommanderSearchModal = ({ index, onClose }) => {
             return <div className="text-center text-white">Searching...</div>;
         }
 
+        if (hasError) {
+            return (
+                <div className="text-center text-red-400">
+                    Search failed. Check your connection and try again.
+                </div>
+            );
+        }
+
         if (results.length > 0) {
             return (
                 <div className="space-y-2">
@@ -27,9 +36,9 @@ const CommanderSearchModal = ({ index, onClose }) => {
                             onClick={() => selectCommander(card)}
                             className="w-full p-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-left text-white flex items-center gap-3"
                         >
-                            {card.image_uris?.small && (
+                            {getCardImage(card, "small") && (
                                 <img
-                                    src={card.image_uris.small}
+                                    src={getCardImage(card, "small")}
                                     alt={card.name}
                                     className="w-12 h-12 rounded object-cover"
                                 />
@@ -48,7 +57,7 @@ const CommanderSearchModal = ({ index, onClose }) => {
 
         return (
             <div className="text-center text-gray-400">
-                {search
+                {search.trim()
                     ? "No results found"
                     : "Start typing to search for a commander."}
             </div>

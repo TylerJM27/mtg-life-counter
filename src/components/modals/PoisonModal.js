@@ -8,7 +8,7 @@ const PoisonModal = ({ player, index, onClose }) => {
 
     return (
         <Modal className="bg-opacity-50 items-center z-50">
-            <div className="bg-gray-800 p-8 rounded-xl flex flex-col gap-6 w-96">
+            <div className="bg-gray-800 p-8 rounded-xl flex flex-col gap-6 w-96 max-w-full">
                 <div className="flex justify-center w-full gap-4 font-mtg text-2xl">
                     <span>Poison Counters</span>
                     <button onClick={onClose}>

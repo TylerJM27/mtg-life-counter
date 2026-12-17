@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { STARTING_LIFE_OPTIONS } from "../../constants";
+import { parseStartingLife } from "../../utils/gameRules";
 import Modal from "../common/Modal";
 import ThemeToggle from "../common/ThemeToggle";
 
@@ -12,22 +13,15 @@ const StartingLifeScreen = ({
 }) => {
     const [error, setError] = useState(null);
 
-    const validateCustomLife = (value) => {
-        const num = parseFloat(value);
-        if (isNaN(num) || !Number.isInteger(num) || num < 1) {
+    const handleCustomLifeSubmit = () => {
+        const life = parseStartingLife(customLife);
+        if (life === null) {
             setError(
                 "Starting life must be a whole number greater than or equal to 1."
             );
-            return false;
+            return;
         }
-        setError(null);
-        return true;
-    };
-
-    const handleCustomLifeSubmit = () => {
-        if (validateCustomLife(customLife)) {
-            onSelect(Math.max(1, parseInt(customLife)));
-        }
+        onSelect(life);
     };
 
     return (

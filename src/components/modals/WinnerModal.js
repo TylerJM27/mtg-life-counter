@@ -1,4 +1,5 @@
 import React from "react";
+import { getCardImage } from "../../api/scryfall";
 import Modal from "../common/Modal";
 
 const WinnerModal = ({ winner, onNewGame }) => {
@@ -27,10 +28,7 @@ const WinnerModal = ({ winner, onNewGame }) => {
                         {commander && (
                             <div className="mb-4">
                                 <img
-                                    src={
-                                        commander.image_uris?.normal ||
-                                        commander.image_uris?.large
-                                    }
+                                    src={getCardImage(commander, "normal")}
                                     alt={commander.name}
                                     className="w-48 h-auto rounded-lg mx-auto mb-2 shadow-lg"
                                 />

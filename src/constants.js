@@ -13,4 +13,3 @@ export const PLAYER_COLORS = [
     "bg-purple-500",
     "bg-pink-500",
 ];
-export const PICKER_COLORS = PLAYER_COLORS.slice(0, 5);

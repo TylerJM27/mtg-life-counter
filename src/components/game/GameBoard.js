@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { getWinner } from "../../utils/gameRules";
 import { getBoxStyles, getGridStyles } from "../../utils/layout";
 import ThemeToggle from "../common/ThemeToggle";
@@ -12,12 +12,7 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
     const [showCommanderDamage, setShowCommanderDamage] = useState(null);
     const [showCommanderSearch, setShowCommanderSearch] = useState(null);
     const [showResetConfirm, setShowResetConfirm] = useState(false);
-    const [winner, setWinner] = useState(null);
-
-    useEffect(() => {
-        const result = getWinner(players);
-        if (result) setWinner(result);
-    }, [players]);
+    const winner = getWinner(players);
 
     return (
         <div

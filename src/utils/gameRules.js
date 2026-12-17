@@ -64,3 +64,9 @@ export const applyCommanderDamage = (player, fromPlayer, damage) => {
         life: player.life - (clamped - current),
     };
 };
+
+export const parseStartingLife = (value) => {
+    // Number() instead of parseInt, which reads "1e3" as 1
+    const life = Number(value);
+    return Number.isInteger(life) && life >= 1 ? life : null;
+};

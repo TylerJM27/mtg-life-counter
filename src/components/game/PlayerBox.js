@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getCardImage } from "../../api/scryfall";
 import { useGame } from "../../context/GameContext";
 import { isPlayerDead } from "../../utils/gameRules";
 import CounterControls from "../common/CounterControls";
@@ -26,7 +27,7 @@ const PlayerBox = ({
 
     const isDead = isPlayerDead(player);
     const isTracking = showCommanderDamage === index;
-    const art = !isDead && player.commander?.image_uris?.art_crop;
+    const art = !isDead && getCardImage(player.commander, "art_crop");
 
     // While one player tracks commander damage, every other living player's
     // box turns into a counter for damage taken from that player
