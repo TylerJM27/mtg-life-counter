@@ -35,10 +35,9 @@ const StartingLifeScreen = ({
                 <h1
                     className={` ${
                         darkMode ? "text-white" : "text-black"
-                    } text-6xl font-bold mb-8 w-full text-center py-4 animate-slide-down`}
+                    } app-title text-5xl sm:text-6xl font-bold mb-8 w-full text-center py-4 animate-slide-down`}
                 >
-                    <i className="hidden fa-brands fa-wizards-of-the-coast text-8xl p-4 text-yellow-400" />
-                    Magic The Gathering
+                    Scry &amp; Survive
                 </h1>
 
                 <div className="bg-gray-800 p-6 rounded-xl shadow-lg animate-fade-in">
@@ -60,6 +59,7 @@ const StartingLifeScreen = ({
                             value={customLife}
                             onChange={(e) => setCustomLife(e.target.value)}
                             placeholder="Custom Life"
+                            aria-label="Custom starting life"
                             className="bg-gray-700 px-4 py-3 rounded-xl text-white w-40 text-xl text-center"
                             min="1"
                             step="1"
@@ -75,8 +75,12 @@ const StartingLifeScreen = ({
                     </div>
                 </div>
                 {error && (
-                    <Modal className="bg-opacity-50 items-center">
-                        <div className="flex flex-col bg-red-600 p-6 rounded-xl shadow-lg items-center">
+                    <Modal
+                        label="Invalid starting life"
+                        onClose={() => setError(null)}
+                        className="bg-opacity-50 items-center z-50"
+                    >
+                        <div className="my-auto flex flex-col bg-red-600 p-6 rounded-xl shadow-lg items-center">
                             <p className="text-xl mb-4">{error}</p>
                             <button
                                 onClick={() => setError(null)}

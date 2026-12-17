@@ -2,8 +2,12 @@ import React from "react";
 import Modal from "../common/Modal";
 
 const ResetConfirmModal = ({ onConfirm, onCancel }) => (
-    <Modal className="bg-opacity-50 items-center z-50">
-        <div className="bg-gray-800 p-8 rounded-xl shadow-lg text-center">
+    <Modal
+        label="Reset game"
+        onClose={onCancel}
+        className="bg-opacity-50 items-center z-50"
+    >
+        <div className="my-auto bg-gray-800 p-8 rounded-xl shadow-lg text-center">
             <h3 className="text-2xl font-mtg text-white mb-4">Reset Game?</h3>
             <p className="text-white mb-6">
                 Are you sure? This will end the current game and return to the

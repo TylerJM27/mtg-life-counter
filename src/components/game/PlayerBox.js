@@ -34,7 +34,7 @@ const PlayerBox = ({
     if (showCommanderDamage !== null && !isTracking && !isDead) {
         return (
             <div
-                className={`p-4 rounded-xl ${player.color} flex flex-col items-center justify-center h-full transition-all duration-500 transform hover:scale-105`}
+                className={`player-padding rounded-xl ${player.color} flex flex-col items-center justify-center h-full transition-all duration-500 transform hover:scale-105`}
                 style={getBackgroundStyle(art)}
             >
                 <CommanderDamagePanel
@@ -49,9 +49,9 @@ const PlayerBox = ({
     return (
         <div
             data-testid={`player-box-${index}`}
-            className={`p-2 sm:p-4 rounded-xl ${
+            className={`player-padding rounded-xl ${
                 isDead ? "bg-gray-700" : player.color
-            } flex flex-col items-center justify-between h-full max-h-[90dvh] overflow-y-auto transition-all duration-500 transform hover:scale-105 relative`}
+            } flex flex-col items-center justify-between h-full overflow-y-auto transition-all duration-500 transform hover:scale-105 relative`}
             style={getBackgroundStyle(art)}
         >
             {/* Overlay for better text readability */}
@@ -62,31 +62,37 @@ const PlayerBox = ({
             <div className="relative z-10 flex flex-col items-center justify-around h-full w-full">
                 {isDead ? (
                     <div className="flex items-center justify-center">
-                        <i className="relative fas fa-skull-crossbones text-9xl text-gray-400 animate-fade-in" />
+                        <i
+                            role="img"
+                            aria-label="Eliminated"
+                            className="player-skull relative fas fa-skull-crossbones text-gray-400 animate-fade-in"
+                        />
                     </div>
                 ) : isTracking ? (
-                    <div className="flex flex-col items-center gap-4 animate-slide-in">
+                    <div className="damage-text flex flex-col items-center gap-1 text-center animate-slide-in">
                         <button
                             onClick={() => setShowCommanderDamage(null)}
-                            className="absolute top-2 right-2 text-2xl"
+                            aria-label="Stop tracking commander damage"
+                            className="absolute top-0 right-0 w-6 h-6"
                         >
-                            <i className="fas fa-times" />
+                            <i aria-hidden="true" className="fas fa-times" />
                         </button>
-                        <span className="font-mtg text-xl pt-5">
+                        <span className="font-mtg pt-6">
                             Tracking Commander Damage
                         </span>
-                        <span className="font-mtg text-lg">
+                        <span className="font-mtg">
                             Adjust in other players' boxes
                         </span>
                     </div>
                 ) : (
                     <>
                         {player.commander ? (
-                            <div className="text-center bg-black bg-opacity-60 px-3 py-1 rounded-lg">
-                                <span className="font-mtg text-sm text-white">
-                                    {player.commander.name}
-                                </span>
-                            </div>
+                            <span
+                                title={player.commander.name}
+                                className="player-name block max-w-full flex-shrink-0 truncate text-center bg-black bg-opacity-60 px-2 rounded-lg font-mtg text-white"
+                            >
+                                {player.commander.name}
+                            </span>
                         ) : (
                             <ColorPicker
                                 player={player}
@@ -96,13 +102,13 @@ const PlayerBox = ({
                             />
                         )}
 
-                        {/* Extra padding on the buttons makes them easier to tap */}
                         <CounterControls
+                            label="life"
                             value={player.life}
                             onChange={(life) => updateLife(index, life)}
-                            className="flex items-center gap-6 my-4"
-                            buttonClassName="text-4xl text-white drop-shadow-lg p-4 md:p-8"
-                            valueClassName="text-5xl sm:text-7xl font-bold font-mtg text-white drop-shadow-lg"
+                            className="flex items-center justify-center max-w-full"
+                            buttonClassName="life-button text-white drop-shadow-lg"
+                            valueClassName="life-total font-bold font-mtg text-white drop-shadow-lg"
                         />
                         <StatusBar
                             player={player}

@@ -65,14 +65,22 @@ const CommanderSearchModal = ({ index, onClose }) => {
     };
 
     return (
-        <Modal className="bg-opacity-50 items-start z-50 overflow-y-auto">
-            <div className="bg-gray-800 mt-8 p-6 rounded-xl w-11/12 max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
+        <Modal
+            label="Search commander"
+            onClose={onClose}
+            className="bg-opacity-50 items-start z-50"
+        >
+            <div className="bg-gray-800 my-8 p-6 rounded-xl w-11/12 max-w-3xl flex flex-col">
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="font-mtg text-xl text-white">
                         Search Commander
                     </h3>
-                    <button onClick={onClose} className="text-white text-xl">
-                        <i className="fas fa-times" />
+                    <button
+                        onClick={onClose}
+                        aria-label="Close"
+                        className="text-white text-xl"
+                    >
+                        <i aria-hidden="true" className="fas fa-times" />
                     </button>
                 </div>
 
@@ -81,11 +89,11 @@ const CommanderSearchModal = ({ index, onClose }) => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search Commander..."
+                    aria-label="Commander name"
                     className="w-full p-3 rounded-lg bg-gray-700 text-white mb-4"
-                    autoFocus
                 />
 
-                <div className="flex-1 overflow-y-auto">{renderResults()}</div>
+                <div aria-live="polite">{renderResults()}</div>
             </div>
         </Modal>
     );

@@ -6,22 +6,23 @@ const CommanderDamagePanel = ({ player, index, fromPlayer }) => {
     const { updateCommanderDamage } = useGame();
 
     return (
-        <div className="flex flex-col items-center gap-4 animate-slide-in bg-black bg-opacity-60 p-4 rounded-xl">
-            <span className="font-mtg text-xl">
+        <div className="damage-text flex flex-col items-center gap-1 text-center animate-slide-in bg-black bg-opacity-60 p-2 rounded-xl">
+            <span className="font-mtg">
                 Damage to Player {index + 1}
             </span>
             <CounterControls
+                label="commander damage"
                 value={player.commanderDamage[fromPlayer] || 0}
                 onChange={(damage) =>
                     updateCommanderDamage(index, fromPlayer, damage)
                 }
-                className="flex items-center gap-6"
-                valueClassName="text-5xl font-bold font-mtg"
-            >
-                <span className="font-mtg text-lg text-red-400">
-                    Total Life: {player.life}
-                </span>
-            </CounterControls>
+                className="flex items-center gap-3"
+                buttonClassName="damage-button text-white"
+                valueClassName="damage-value font-bold font-mtg"
+            />
+            <span className="font-mtg text-red-400">
+                Total Life: {player.life}
+            </span>
         </div>
     );
 };

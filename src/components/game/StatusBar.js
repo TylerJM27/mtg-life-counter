@@ -16,6 +16,7 @@ const StatusBar = ({
             icon: "crown",
             title: "Monarch",
             color: player.status.monarch ? "text-white" : "text-gray-400",
+            pressed: player.status.monarch,
             onClick: () => toggleStatus(index, "monarch"),
         },
         {
@@ -23,6 +24,7 @@ const StatusBar = ({
             icon: "flag",
             title: "Initiative",
             color: player.status.initiative ? "text-white" : "text-gray-400",
+            pressed: player.status.initiative,
             onClick: () => toggleStatus(index, "initiative"),
         },
         {
@@ -30,6 +32,7 @@ const StatusBar = ({
             icon: "city",
             title: "City's Blessing",
             color: player.status.city ? "text-white" : "text-gray-400",
+            pressed: player.status.city,
             onClick: () => toggleStatus(index, "city"),
         },
         {
@@ -57,25 +60,34 @@ const StatusBar = ({
     ];
 
     return (
-        <div className="flex gap-4 flex-wrap justify-center">
-            {statusIcons.map(({ key, icon, title, color, onClick, testId }) => (
-                <button
-                    key={key}
-                    onClick={onClick}
-                    className="relative group"
-                    title={title}
-                    data-testid={testId}
-                >
-                    <i
-                        className={`fas fa-${icon} ${color} text-2xl drop-shadow-lg`}
-                    />
-                    {key === "poison" && player.poison > 0 && (
-                        <span className="absolute -top-2 -right-2 bg-red-500 rounded-full w-6 h-6 text-sm flex items-center justify-center font-mtg">
-                            {player.poison}
-                        </span>
-                    )}
-                </button>
-            ))}
+        <div className="status-bar">
+            {statusIcons.map(
+                ({ key, icon, title, color, pressed, onClick, testId }) => (
+                    <button
+                        key={key}
+                        onClick={onClick}
+                        className="status-button relative"
+                        title={title}
+                        aria-label={
+                            key === "poison"
+                                ? `${title}: ${player.poison}`
+                                : title
+                        }
+                        aria-pressed={pressed}
+                        data-testid={testId}
+                    >
+                        <i
+                            aria-hidden="true"
+                            className={`fas fa-${icon} ${color} drop-shadow-lg`}
+                        />
+                        {key === "poison" && player.poison > 0 && (
+                            <span className="absolute -top-1 -right-1 bg-red-500 rounded-full w-4 h-4 text-xs flex items-center justify-center font-mtg">
+                                {player.poison}
+                            </span>
+                        )}
+                    </button>
+                )
+            )}
         </div>
     );
 };

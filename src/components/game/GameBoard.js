@@ -18,7 +18,7 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
         <div
             className={`full-viewport ${
                 darkMode ? "bg-gray-900" : "bg-white"
-            } flex flex-col items-center justify-center p-2 sm:p-4 font-mtg text-white`}
+            } game-screen flex flex-col items-center justify-center p-2 sm:p-4 font-mtg text-white`}
         >
             <ThemeToggle
                 darkMode={darkMode}
@@ -26,14 +26,13 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
                 className="hidden xl:block"
             />
             <h1
-                className={`hidden xl:block ${
+                className={`app-title hidden xl:block ${
                     darkMode ? "text-white" : "text-black"
                 } text-4xl font-bold sm:text-6xl sm:mb-8 w-full text-center py-2 sm:py-4 animate-slide-down`}
             >
-                <i className="fa-brands fa-wizards-of-the-coast text-8xl p-4 text-yellow-300" />
-                Magic The Gathering Life Counter
+                Scry &amp; Survive
             </h1>
-            <div className="bg-gray-800 p-2 sm:p-4 rounded-2xl shadow-xl h-full my-2 sm:my-8 w-full max-w-7xl animate-fade-in overflow-y-auto">
+            <div className="game-board bg-gray-800 p-2 sm:p-4 rounded-2xl shadow-xl flex-1 min-h-0 my-2 sm:my-8 w-full max-w-7xl animate-fade-in overflow-hidden">
                 <div
                     className={`grid ${getGridStyles(
                         players.length
@@ -42,7 +41,9 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
                     {players.map((player, index) => (
                         <div
                             key={index}
-                            className={`grid animate-slide-in ${getBoxStyles(
+                            role="group"
+                            aria-label={`Player ${index + 1}`}
+                            className={`player-slot animate-slide-in ${getBoxStyles(
                                 players.length,
                                 index
                             )}`}
@@ -77,7 +78,7 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
 
             <button
                 onClick={() => setShowResetConfirm(true)}
-                className="bg-red-500 px-6 py-3 rounded-xl text-2xl animate-slide-up w-full max-w-7xl"
+                className="reset-button bg-red-500 px-6 py-3 rounded-xl text-2xl animate-slide-up w-full max-w-7xl"
             >
                 Reset Game
             </button>

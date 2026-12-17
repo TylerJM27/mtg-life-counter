@@ -6,8 +6,8 @@ const WinnerModal = ({ winner, onNewGame }) => {
     const commander = winner.player?.commander;
 
     return (
-        <Modal className="bg-opacity-75 items-center z-50">
-            <div className="bg-gradient-to-br from-yellow-400 to-yellow-600 p-8 rounded-2xl shadow-2xl text-center max-w-md animate-slide-in">
+        <Modal label="Game over" className="bg-opacity-75 items-center z-50">
+            <div className="my-auto bg-gradient-to-br from-yellow-400 to-yellow-600 p-8 rounded-2xl shadow-2xl text-center max-w-md animate-slide-in">
                 {winner.draw ? (
                     <>
                         <h2 className="text-4xl font-bold font-mtg text-black mb-4">

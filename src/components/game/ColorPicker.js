@@ -2,23 +2,25 @@ import React from "react";
 import { PLAYER_COLORS } from "../../constants";
 import { useGame } from "../../context/GameContext";
 
+// "bg-red-500" -> "red"
+const getColorName = (color) => color.split("-")[1];
+
 const ColorPicker = ({ player, index, isOpen, setIsOpen }) => {
     const { updateColor } = useGame();
-    // "bg-red-500" -> "red". The plain CSS color is brighter than the Tailwind
-    // one, which keeps the swatch visible on the player's background.
-    const swatchColor = player.color.split("-")[1];
 
     return (
-        <div className="flex items-center justify-center">
+        <>
+            {/* The plain CSS color is brighter than the Tailwind one, which
+                keeps the swatch visible on the player's background */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-12 h-12 rounded-full"
-                style={{ backgroundColor: swatchColor }}
-            >
-                <div className="w-12 h-12 rounded-full border-2 border-white" />
-            </button>
+                aria-label="Change color"
+                aria-expanded={isOpen}
+                className="player-swatch flex-shrink-0 rounded-full border-2 border-white"
+                style={{ backgroundColor: getColorName(player.color) }}
+            />
             {isOpen && (
-                <div className="flex flex-wrap items-center justify-center top-20 left-1/2 -translate-x-1/2 gap-2 bg-gray-800 p-2 rounded-xl animate-slide-in">
+                <div className="absolute inset-0 z-20 flex flex-wrap content-center items-center justify-center gap-2 bg-gray-800 rounded-xl animate-slide-in">
                     {PLAYER_COLORS.map((color) => (
                         <button
                             key={color}
@@ -26,14 +28,23 @@ const ColorPicker = ({ player, index, isOpen, setIsOpen }) => {
                                 updateColor(index, color);
                                 setIsOpen(false);
                             }}
+                            aria-label={getColorName(color)}
+                            aria-pressed={player.color === color}
                             className={`w-6 h-6 rounded-full ${color} ${
                                 player.color === color ? "ring-2 ring-white" : ""
                             }`}
                         />
                     ))}
+                    <button
+                        onClick={() => setIsOpen(false)}
+                        aria-label="Close color picker"
+                        className="w-6 h-6"
+                    >
+                        <i aria-hidden="true" className="fas fa-times" />
+                    </button>
                 </div>
             )}
-        </div>
+        </>
     );
 };
 
