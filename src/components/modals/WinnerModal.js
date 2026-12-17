@@ -45,7 +45,7 @@ const WinnerModal = ({ winner, onNewGame }) => {
                 )}
                 <button
                     onClick={onNewGame}
-                    className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl text-xl font-mtg transition-colors"
+                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl text-xl font-mtg transition-colors"
                 >
                     New Game
                 </button>

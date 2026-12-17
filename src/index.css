@@ -90,6 +90,11 @@ body {
     line-height: 1;
 }
 
+.art-credit {
+    font-size: clamp(0.625rem, 5cqh, 0.75rem);
+    line-height: 1.1;
+}
+
 .player-skull {
     font-size: clamp(2rem, min(50cqh, 50cqw), 8rem);
 }

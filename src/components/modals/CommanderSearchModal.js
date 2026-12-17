@@ -40,7 +40,7 @@ const CommanderSearchModal = ({ index, onClose }) => {
                                 <img
                                     src={getCardImage(card, "small")}
                                     alt={card.name}
-                                    className="w-12 h-12 rounded object-cover"
+                                    className="w-12 h-auto flex-shrink-0 rounded"
                                 />
                             )}
                             <div>

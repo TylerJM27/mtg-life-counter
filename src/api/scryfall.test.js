@@ -1,4 +1,4 @@
-import { getCardImage, searchCommanders } from "./scryfall";
+import { getArtist, getCardImage, searchCommanders } from "./scryfall";
 
 const mockResponse = (status, body = {}) =>
     global.fetch.mockResolvedValue({
@@ -72,5 +72,19 @@ describe("getCardImage", () => {
 
     test("handles a player without a commander", () => {
         expect(getCardImage(null, "small")).toBeUndefined();
+    });
+});
+
+describe("getArtist", () => {
+    it("reads the artist from a normal card", () => {
+        expect(getArtist({ artist: "Kieran Yanner" })).toBe("Kieran Yanner");
+    });
+
+    it("credits the front face, since that's the art we show", () => {
+        const card = {
+            artist: "Front Artist & Back Artist",
+            card_faces: [{ artist: "Front Artist" }, { artist: "Back Artist" }],
+        };
+        expect(getArtist(card)).toBe("Front Artist");
     });
 });

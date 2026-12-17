@@ -3,6 +3,7 @@ import { STARTING_LIFE_OPTIONS } from "../../constants";
 import { parseStartingLife } from "../../utils/gameRules";
 import Modal from "../common/Modal";
 import ThemeToggle from "../common/ThemeToggle";
+import FanContentNotice from "./FanContentNotice";
 
 const StartingLifeScreen = ({
     darkMode,
@@ -74,6 +75,7 @@ const StartingLifeScreen = ({
                         )}
                     </div>
                 </div>
+                <FanContentNotice darkMode={darkMode} />
                 {error && (
                     <Modal
                         label="Invalid starting life"

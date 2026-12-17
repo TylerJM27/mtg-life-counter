@@ -81,7 +81,7 @@ const StatusBar = ({
                             className={`fas fa-${icon} ${color} drop-shadow-lg`}
                         />
                         {key === "poison" && player.poison > 0 && (
-                            <span className="absolute -top-1 -right-1 bg-red-500 rounded-full w-4 h-4 text-xs flex items-center justify-center font-mtg">
+                            <span className="absolute -top-1 -right-1 bg-red-600 rounded-full w-4 h-4 text-xs flex items-center justify-center font-mtg">
                                 {player.poison}
                             </span>
                         )}

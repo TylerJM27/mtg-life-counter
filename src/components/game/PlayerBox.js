@@ -4,6 +4,7 @@ import { useGame } from "../../context/GameContext";
 import { isPlayerDead } from "../../utils/gameRules";
 import CounterControls from "../common/CounterControls";
 import PoisonModal from "../modals/PoisonModal";
+import ArtCredit from "./ArtCredit";
 import ColorPicker from "./ColorPicker";
 import CommanderDamagePanel from "./CommanderDamagePanel";
 import StatusBar from "./StatusBar";
@@ -42,6 +43,7 @@ const PlayerBox = ({
                     index={index}
                     fromPlayer={showCommanderDamage}
                 />
+                {art && <ArtCredit card={player.commander} />}
             </div>
         );
     }
@@ -59,7 +61,7 @@ const PlayerBox = ({
                 <div className="absolute inset-0 bg-black bg-opacity-40 rounded-xl" />
             )}
 
-            <div className="relative z-10 flex flex-col items-center justify-around h-full w-full">
+            <div className="relative z-10 flex flex-col items-center justify-around flex-1 min-h-0 w-full">
                 {isDead ? (
                     <div className="flex items-center justify-center">
                         <i
@@ -69,7 +71,7 @@ const PlayerBox = ({
                         />
                     </div>
                 ) : isTracking ? (
-                    <div className="damage-text flex flex-col items-center gap-1 text-center animate-slide-in">
+                    <div className="damage-text flex flex-col items-center gap-1 text-center animate-slide-in bg-black bg-opacity-75 p-2 rounded-xl">
                         <button
                             onClick={() => setShowCommanderDamage(null)}
                             aria-label="Stop tracking commander damage"
@@ -77,7 +79,7 @@ const PlayerBox = ({
                         >
                             <i aria-hidden="true" className="fas fa-times" />
                         </button>
-                        <span className="font-mtg pt-6">
+                        <span className="font-mtg">
                             Tracking Commander Damage
                         </span>
                         <span className="font-mtg">
@@ -120,6 +122,7 @@ const PlayerBox = ({
                     </>
                 )}
             </div>
+            {art && <ArtCredit card={player.commander} />}
 
             {showPoisonModal && (
                 <PoisonModal

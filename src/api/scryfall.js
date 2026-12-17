@@ -20,3 +20,6 @@ export const searchCommanders = async (search, signal) => {
 // Double-faced cards keep their images on each face instead of on the card
 export const getCardImage = (card, size) =>
     card?.image_uris?.[size] ?? card?.card_faces?.[0]?.image_uris?.[size];
+
+// The card's own artist field lists both artists when the faces differ
+export const getArtist = (card) => card?.card_faces?.[0]?.artist ?? card?.artist;
