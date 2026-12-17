@@ -78,7 +78,7 @@ const GameBoard = ({ players, darkMode, onToggleTheme, onNewGame }) => {
 
             <button
                 onClick={() => setShowResetConfirm(true)}
-                className="reset-button bg-red-500 px-6 py-3 rounded-xl text-2xl animate-slide-up w-full max-w-7xl"
+                className="reset-button bg-red-600 px-6 py-3 rounded-xl text-2xl animate-slide-up w-full max-w-7xl"
             >
                 Reset Game
             </button>

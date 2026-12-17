@@ -10,8 +10,8 @@ const ColorPicker = ({ player, index, isOpen, setIsOpen }) => {
 
     return (
         <>
-            {/* The plain CSS color is brighter than the Tailwind one, which
-                keeps the swatch visible on the player's background */}
+            {/* The plain CSS color is a different shade from the Tailwind one,
+                so the swatch doesn't blend into the player's background */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Change color"

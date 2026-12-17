@@ -8,8 +8,8 @@ export const LETHAL_COMMANDER_DAMAGE = 21;
 export const PLAYER_COLORS = [
     "bg-red-500",
     "bg-blue-500",
-    "bg-green-500",
-    "bg-yellow-500",
+    "bg-green-600",
+    "bg-yellow-600",
     "bg-purple-500",
     "bg-pink-500",
 ];

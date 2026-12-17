@@ -49,7 +49,7 @@ const StartingLifeScreen = ({
                             <button
                                 key={life}
                                 onClick={() => onSelect(life)}
-                                className="bg-yellow-400 px-8 py-3 rounded-xl text-2xl"
+                                className="bg-yellow-400 text-gray-900 px-8 py-3 rounded-xl text-2xl"
                             >
                                 {life}
                             </button>
